@@ -1,0 +1,24 @@
+Taxa de saída por ano de casa (IC 95%):
+ time_spend_company      n  saidas  taxa_%  ic_inf_%  ic_sup_%
+                  2 2910.0    31.0     1.1       0.8       1.5
+                  3 5190.0   874.0    16.8      15.8      17.9
+                  4 2005.0   495.0    24.7      22.9      26.6
+                  5 1062.0   482.0    45.4      42.4      48.4
+                  6  542.0   109.0    20.1      17.0      23.7
+                  7   94.0     0.0     0.0       0.0       3.9
+                  8   81.0     0.0     0.0       0.0       4.5
+                 10  107.0     0.0     0.0       0.0       3.5
+
+Hazard e permanência (KM, ativos censurados no tempo atual):
+ ano  em_risco  saidas  hazard_%  sobrevivencia_%
+   2     11991      31       0.3             99.7
+   3      9081     874       9.6             90.1
+   4      3891     495      12.7             78.7
+   5      1886     482      25.6             58.6
+   6       824     109      13.2             50.8
+   7       282       0       0.0             50.8
+   8       188       0       0.0             50.8
+  10       107       0       0.0             50.8
+
+V de Cramér, anos 2..6 e 7+: 0.329
+Janela 3–6 anos: 73.4% da base, 98.4% das saídas, taxa 22.3% contra 1.0% fora

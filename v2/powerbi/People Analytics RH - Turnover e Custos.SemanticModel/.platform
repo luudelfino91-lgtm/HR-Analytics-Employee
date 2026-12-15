@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "People Analytics RH - Turnover e Custos"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "51493922-5b2c-43c9-8658-912e94b57a06"
+  }
+}

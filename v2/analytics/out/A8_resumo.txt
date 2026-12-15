@@ -1,0 +1,25 @@
+Salário mensal simulado por faixa (mediana, R$):
+salary
+high      11175.0
+low        4050.0
+medium     6520.0
+% de reposição da v1 por faixa (média):
+salary
+high      1.57
+low       0.58
+medium    0.97
+
+Custo das 1.991 saídas da base:
+                                   cenario  custo_total_R$_mi  custo_medio_por_saida_R$
+        Conservador (50% do salário anual)              71.91                  36118.68
+Base (benchmark da v1, 50%–170% por faixa)             121.87                  61209.31
+              Alto (100% do salário anual)             143.82                  72237.35
+Folha anual simulada (11.991 pessoas): R$ 965.7 mi | ativos: R$ 821.9 mi
+
+Custo (base) por perfil de saída (R$ mi):
+                            count    sum  pct_custo
+perfil_saida                                       
+Desengajado (subutilizado)    907  47.42      38.91
+Disputado pelo mercado        553  37.99      31.17
+Esgotado (sobrecarga)         531  36.46      29.92
+Saídas lamentáveis: 1067 (53.6%), 60.4% do custo

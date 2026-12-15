@@ -1,0 +1,69 @@
+/// A7 (Python): comparação de modelos no holdout de 25%.
+table pyModelos
+	lineageTag: 394b69bb-6a03-501e-bc82-33472615e9cf
+
+	column Modelo
+		dataType: string
+		lineageTag: e8bbe15a-053c-5121-9164-e250babba2fe
+		summarizeBy: none
+		sourceColumn: Modelo
+
+		annotation SummarizationSetBy = User
+
+	column AUC
+		dataType: double
+		formatString: 0.000
+		lineageTag: a6a17b6c-7a8a-5b0d-9bda-e7871df9f03a
+		summarizeBy: none
+		sourceColumn: AUC
+
+		annotation SummarizationSetBy = User
+
+	column PR_AUC
+		dataType: double
+		formatString: 0.000
+		lineageTag: d3387f70-2ab4-578a-affd-9182aa265441
+		summarizeBy: none
+		sourceColumn: PR_AUC
+
+		annotation SummarizationSetBy = User
+
+	column Brier
+		dataType: double
+		formatString: 0.000
+		lineageTag: 0db3f2ca-8250-5c6d-88d8-b63a0b05187e
+		summarizeBy: none
+		sourceColumn: Brier
+
+		annotation SummarizationSetBy = User
+
+	column 'Captura top 10%'
+		dataType: double
+		formatString: 0.0
+		lineageTag: 1187ffc9-54b6-5eaf-a246-8057ad6c4732
+		summarizeBy: none
+		sourceColumn: Captura top 10%
+
+		annotation SummarizationSetBy = User
+
+	column 'Captura top 20%'
+		dataType: double
+		formatString: 0.0
+		lineageTag: cdc4fdd4-272a-5f47-ab30-c40e8b3a7a85
+		summarizeBy: none
+		sourceColumn: Captura top 20%
+
+		annotation SummarizationSetBy = User
+
+	partition pyModelos = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents(PastaDados & "pyModelos.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(Cabecalho, {{"Modelo", type text}, {"AUC", type number}, {"PR_AUC", type number}, {"Brier", type number}, {"Captura top 10%", type number}, {"Captura top 20%", type number}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

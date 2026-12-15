@@ -1,0 +1,60 @@
+/// A9 (Python): diferenças de taxa de saída com IC 95% (p.p.).
+table pyDescartadas
+	lineageTag: ac7560bb-1949-5b73-b63f-9a2c0e919bf4
+
+	column Teste
+		dataType: string
+		lineageTag: 8ec92c4a-6f20-5f23-8148-6f7db117aa7c
+		summarizeBy: none
+		sourceColumn: Teste
+
+		annotation SummarizationSetBy = User
+
+	column 'Diferença (p.p.)'
+		dataType: double
+		formatString: 0.0
+		lineageTag: 67b64f91-5c35-5155-b163-7c1f2192bb07
+		summarizeBy: none
+		sourceColumn: Diferença (p.p.)
+
+		annotation SummarizationSetBy = User
+
+	column 'IC inferior'
+		dataType: double
+		formatString: 0.0
+		lineageTag: 7a9582df-85d2-5767-9c8e-50f6a92c1194
+		summarizeBy: none
+		sourceColumn: IC inferior
+
+		annotation SummarizationSetBy = User
+
+	column 'IC superior'
+		dataType: double
+		formatString: 0.0
+		lineageTag: 3fe74345-8c8d-552c-bfaa-0f496b62c197
+		summarizeBy: none
+		sourceColumn: IC superior
+
+		annotation SummarizationSetBy = User
+
+	column Grupo
+		dataType: string
+		lineageTag: 03dc77f2-7305-5520-8c86-c2983dbe4c38
+		summarizeBy: none
+		sourceColumn: Grupo
+
+		annotation SummarizationSetBy = User
+
+	partition pyDescartadas = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents(PastaDados & "pyDescartadas.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(Cabecalho, {{"Teste", type text}, {"Diferença (p.p.)", type number}, {"IC inferior", type number}, {"IC superior", type number}}, "en-US"),
+				    Curto = Table.AddColumn(Tipos, "Grupo", each Text.BeforeDelimiter([Teste], " vs"), type text)
+				in
+				    Curto
+
+	annotation PBI_ResultType = Table
+

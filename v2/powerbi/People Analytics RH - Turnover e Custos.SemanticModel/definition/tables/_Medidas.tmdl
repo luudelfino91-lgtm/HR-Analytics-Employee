@@ -1,0 +1,571 @@
+/// Todas as medidas do relatório, em pastas.
+table _Medidas
+	lineageTag: eb763eeb-83b1-5da7-be53-0284bb102a11
+
+	/// Pessoas da base sem duplicatas. Esperado: 11.991.
+	measure Colaboradores = CALCULATE ( COUNTROWS ( fColaboradores ), fColaboradores[Origem] = "Base" )
+		formatString: #,0
+		displayFolder: 1 Base
+		lineageTag: d8bc8470-886b-58de-b8ca-cb44c9ccff84
+
+	/// Desligados da base. Esperado: 1.991.
+	measure Saídas = CALCULATE ( COUNTROWS ( fColaboradores ), fColaboradores[Origem] = "Base", fColaboradores[Saiu] = 1 )
+		formatString: #,0
+		displayFolder: 1 Base
+		lineageTag: fff935ff-edae-552b-ac61-44c586b4ef55
+
+	/// Ativos da base. Esperado: 10.000.
+	measure Ativos = CALCULATE ( COUNTROWS ( fColaboradores ), fColaboradores[Origem] = "Base", fColaboradores[Saiu] = 0 )
+		formatString: #,0
+		displayFolder: 1 Base
+		lineageTag: f9f9829d-716c-5eb7-9363-9679e7ea961c
+
+	/// Saídas / colaboradores da base. Esperado: 16,6%.
+	measure 'Taxa de saída' = IF ( NOT ISBLANK ( [Colaboradores] ), DIVIDE ( [Saídas], [Colaboradores] ) + 0 )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 1 Base
+		lineageTag: a72fc9eb-21ce-5007-8cc9-ae785b1f5602
+
+	/// Taxa só para grupos com 15 pessoas ou mais (mapa de calor).
+	measure 'Taxa de saída (n ≥ 15)' = IF ( [Colaboradores] >= 15, [Taxa de saída] )
+		formatString: 0%;-0%;0%
+		displayFolder: 1 Base
+		lineageTag: a71f2547-4915-554c-b888-86f899911b59
+
+	/// Taxa que mostra 0% onde ninguém saiu (linha de anos de casa).
+	measure 'Taxa de saída (com zero)' = IF ( [Colaboradores] > 0, [Taxa de saída] + 0 )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 1 Base
+		lineageTag: 7d55a8e0-aa1e-5e77-9972-041fe59628a9
+
+	/// Média de satisfação (0 a 1).
+	measure 'Satisfação média' = CALCULATE ( AVERAGE ( fColaboradores[Satisfação] ), fColaboradores[Origem] = "Base" )
+		formatString: 0.00
+		displayFolder: 1 Base
+		lineageTag: 69321732-aef8-53a2-8805-2efc6dc1c9e5
+
+	/// Média da última avaliação (0 a 1).
+	measure 'Avaliação média' = CALCULATE ( AVERAGE ( fColaboradores[Avaliação] ), fColaboradores[Origem] = "Base" )
+		formatString: 0.00
+		displayFolder: 1 Base
+		lineageTag: 5e126631-d804-5311-9df0-a76156f2f1bc
+
+	/// Projetos simultâneos, média.
+	measure 'Projetos médios' = CALCULATE ( AVERAGE ( fColaboradores[Projetos] ), fColaboradores[Origem] = "Base" )
+		formatString: 0.0
+		displayFolder: 1 Base
+		lineageTag: 490920a6-b9ca-5d79-8e08-b8d5f3b14798
+
+	/// Horas mensais, média.
+	measure 'Horas médias' = CALCULATE ( AVERAGE ( fColaboradores[Horas mensais] ), fColaboradores[Origem] = "Base" )
+		formatString: 0
+		displayFolder: 1 Base
+		lineageTag: 12ecb356-cdb4-522d-87c0-e8e42393e9e4
+
+	/// Anos de casa, média.
+	measure 'Anos de casa médios' = CALCULATE ( AVERAGE ( fColaboradores[Anos de casa] ), fColaboradores[Origem] = "Base" )
+		formatString: 0.0
+		displayFolder: 1 Base
+		lineageTag: 2ea182fc-793f-5741-853c-991a25127296
+
+	/// Saíram com avaliação ≥ 0,75. Esperado: 1.067.
+	measure 'Saídas lamentáveis' = IF ( NOT ISBLANK ( [Colaboradores] ), CALCULATE ( [Saídas], fColaboradores[Saída lamentável] = 1 ) + 0 )
+		formatString: #,0
+		displayFolder: 2 Quem sai
+		lineageTag: 7a17182f-4e4f-551a-a407-425a2c109104
+
+	/// Esperado: 53,6%.
+	measure '% lamentáveis nas saídas' = DIVIDE ( [Saídas lamentáveis], [Saídas] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 2 Quem sai
+		lineageTag: 560c1346-455a-5352-bfac-ceffa3449d39
+
+	/// Avaliação ≥ 0,75 e satisfação ≤ 0,25. Esperado: 60,7%.
+	measure 'Taxa da estrela insatisfeita' = CALCULATE ( [Taxa de saída], fColaboradores[Avaliação] >= 0.75, fColaboradores[Satisfação] <= 0.25 )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 2 Quem sai
+		lineageTag: 88241051-f811-5e20-a988-38ce5b489046
+
+	/// Participação do perfil nas saídas. Esperado: 45,6% / 27,8% / 26,7%.
+	measure '% das saídas' = DIVIDE ( [Saídas], CALCULATE ( [Saídas], REMOVEFILTERS ( fColaboradores[Perfil de saída] ) ) )
+		formatString: 0%;-0%;0%
+		displayFolder: 2 Quem sai
+		lineageTag: aa5597d6-f947-5337-a509-d0ceaf6d1743
+
+	/// Esperado: 98,4%.
+	measure '% das saídas entre 3 e 6 anos' = DIVIDE ( CALCULATE ( [Saídas], fColaboradores[Anos de casa] >= 3, fColaboradores[Anos de casa] <= 6 ), [Saídas] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 3 Por que sai
+		lineageTag: 78676e4e-bae8-58f7-9594-acaedca9f8f7
+
+	/// Esperado: 45,4%.
+	measure 'Taxa aos 5 anos' = CALCULATE ( [Taxa de saída], fColaboradores[Anos de casa] = 5 )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 3 Por que sai
+		lineageTag: 4073ea1c-adea-5f22-838f-75561a5daf21
+
+	/// Sobrecarga + subutilização. Esperado: 78%.
+	measure 'Taxa nos extremos de carga' = CALCULATE ( [Taxa de saída], fColaboradores[Perfil de carga] IN { "Sobrecarga", "Subutilização" } )
+		formatString: 0%;-0%;0%
+		displayFolder: 3 Por que sai
+		lineageTag: ebd60696-95de-59e1-ac9b-8b8357a52bc6
+
+	/// Esperado: 1,8%.
+	measure 'Taxa com 161–190 h' = IF ( NOT ISBLANK ( [Colaboradores] ), CALCULATE ( [Taxa de saída], fColaboradores[Faixa de horas] = "161–190 h" ) + 0 )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 3 Por que sai
+		lineageTag: f7b3ad5e-f862-561c-9d1a-419b0e148361
+
+	/// Roxo na janela de 3 a 6 anos.
+	measure 'Cor · Anos de casa' = IF ( SELECTEDVALUE ( fColaboradores[Ordem anos de casa] ) >= 3 && SELECTEDVALUE ( fColaboradores[Ordem anos de casa] ) <= 6, "#7C3AED", "#CBD2DC" )
+		displayFolder: 8 Textos e cores
+		lineageTag: e67b9d0b-c297-53c0-aadb-49ec2ed2100a
+
+	/// Roxo nos extremos de carga.
+	measure 'Cor · Perfil de carga' = IF ( SELECTEDVALUE ( fColaboradores[Perfil de carga] ) <> "Equilíbrio", "#7C3AED", "#CBD2DC" )
+		displayFolder: 8 Textos e cores
+		lineageTag: 4eee42bf-f499-51d9-86a7-e6f63ea84907
+
+	/// Roxo na faixa baixa (maior taxa).
+	measure 'Cor · Faixa salarial' = IF ( SELECTEDVALUE ( fColaboradores[Faixa salarial] ) = "Baixa", "#7C3AED", "#CBD2DC" )
+		displayFolder: 8 Textos e cores
+		lineageTag: 30f36ffd-5adf-5035-801e-e7383d7e845e
+
+	/// Escala sequencial de roxo para o mapa de calor.
+	measure 'Cor · Calor' =
+			VAR _t = [Taxa de saída (n ≥ 15)]
+			RETURN SWITCH ( TRUE (), ISBLANK ( _t ), "#FFFFFF", _t < 0.05, "#F3F1FA", _t < 0.15, "#DDD6FE", _t < 0.35, "#C4B5FD", _t < 0.6, "#A78BFA", _t < 0.85, "#7C3AED", "#4C1D95" )
+		displayFolder: 8 Textos e cores
+		lineageTag: 8909ea5a-75de-53fd-be7b-35ca0b68fd57
+
+	/// Texto branco nas células escuras.
+	measure 'Cor · Calor texto' = IF ( [Taxa de saída (n ≥ 15)] >= 0.6, "#FFFFFF", "#0F0F1A" )
+		displayFolder: 8 Textos e cores
+		lineageTag: d0991604-48df-5365-928f-feb8afae8dad
+
+	/// Salário anual simulado × % de reposição (50%–170%). Esperado: R$ 121,9 mi.
+	measure 'Custo de reposição' = CALCULATE ( SUM ( fColaboradores[Custo de reposição (sim)] ), fColaboradores[Origem] = "Base", fColaboradores[Saiu] = 1 ) / 1000000
+		formatString: """R$ ""#,0.0"" mi"""
+		displayFolder: 4 Custo
+		lineageTag: 285b5722-7efe-5c32-bf3a-bfb0042915f4
+
+	/// Esperado: R$ 61.209.
+	measure 'Custo médio por saída' = DIVIDE ( CALCULATE ( SUM ( fColaboradores[Custo de reposição (sim)] ), fColaboradores[Origem] = "Base", fColaboradores[Saiu] = 1 ), [Saídas] )
+		formatString: "R$ "#,0
+		displayFolder: 4 Custo
+		lineageTag: 3b7f2412-b650-58d9-a8a3-638b845edb93
+
+	/// Esperado: 60,4%.
+	measure '% do custo em lamentáveis' = DIVIDE ( CALCULATE ( [Custo de reposição], fColaboradores[Saída lamentável] = 1 ), [Custo de reposição] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 4 Custo
+		lineageTag: b08f22c4-0bfd-5b03-8b19-d5394f419ee7
+
+	/// 50% do salário anual. Esperado: R$ 71,9 mi.
+	measure 'Custo · conservador (50%)' = CALCULATE ( SUM ( fColaboradores[Salário anual (sim)] ), fColaboradores[Origem] = "Base", fColaboradores[Saiu] = 1 ) * 0.5 / 1000000
+		formatString: """R$ ""#,0.0"" mi"""
+		displayFolder: 4 Custo
+		lineageTag: d10763dc-9386-5aac-a9a5-c2c62783c48d
+
+	/// 100% do salário anual. Esperado: R$ 143,8 mi.
+	measure 'Custo · alto (100%)' = CALCULATE ( SUM ( fColaboradores[Salário anual (sim)] ), fColaboradores[Origem] = "Base", fColaboradores[Saiu] = 1 ) / 1000000
+		formatString: """R$ ""#,0.0"" mi"""
+		displayFolder: 4 Custo
+		lineageTag: d8d266b7-65cf-58ad-80dc-6c0586914ddd
+
+	/// Roxo no maior perfil (desengajados).
+	measure 'Cor · Perfil de saída' = IF ( SELECTEDVALUE ( fColaboradores[Perfil de saída] ) = "Desengajado (subutilizado)", "#7C3AED", "#CBD2DC" )
+		displayFolder: 8 Textos e cores
+		lineageTag: 92ff79a9-d0c7-55fe-8973-fdbdf48c69a4
+
+	/// Score ≥ 20%. Esperado: 160.
+	measure 'Ativos em risco alto ou crítico' = IF ( NOT ISBLANK ( [Colaboradores] ), CALCULATE ( [Ativos], fColaboradores[Nível de risco] IN { "Alto", "Crítico" } ) + 0 )
+		formatString: #,0
+		displayFolder: 5 Quem agir
+		lineageTag: 82700b0f-eb95-5e04-a160-735aa1eae1e2
+
+	/// Esperado: 2,1%.
+	measure 'Score médio dos ativos' = CALCULATE ( AVERAGE ( fColaboradores[Score de risco] ), fColaboradores[Origem] = "Base", fColaboradores[Saiu] = 0 )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 5 Quem agir
+		lineageTag: 939aead8-fad0-5291-b30d-6487d26cde80
+
+	/// Score da pessoa (validação cruzada).
+	measure Score = MAX ( fColaboradores[Score de risco] )
+		formatString: 0%;-0%;0%
+		displayFolder: 5 Quem agir
+		lineageTag: 70fa1a74-e3ed-526c-91bc-d6f46cf49fe8
+
+	/// Roxo nos níveis alto e crítico.
+	measure 'Cor · Nível de risco' = IF ( SELECTEDVALUE ( fColaboradores[Nível de risco] ) IN { "Alto", "Crítico" }, "#7C3AED", "#CBD2DC" )
+		displayFolder: 8 Textos e cores
+		lineageTag: 6bb12ec7-dcaa-5d8d-9f13-014bfa4a04e2
+
+	/// Ativos no último dia do período (sim). Esperado em 31/12/2025: 13.795.
+	measure 'Headcount no fim do período' =
+			VAR _d = MAX ( dMes[Fim do mês] )
+			RETURN COUNTROWS ( FILTER ( fColaboradores, fColaboradores[Admissão (sim)] <= _d && ( ISBLANK ( fColaboradores[Saída (sim)] ) || fColaboradores[Saída (sim)] > _d ) ) )
+		formatString: #,0
+		displayFolder: 0 Tamanho
+		lineageTag: d2e068e4-f2ad-543c-b06b-68b5a1c0363d
+
+	/// Média de 31/12/2024 e dos 12 fins de mês (sim). Esperado: 13.834.
+	measure 'Headcount médio 2025' =
+			VAR _datas = UNION ( ROW ( "d", DATE ( 2024, 12, 31 ) ), SELECTCOLUMNS ( ALL ( dMes ), "d", dMes[Fim do mês] ) )
+			RETURN AVERAGEX ( _datas, VAR _d = [d] RETURN COUNTROWS ( FILTER ( fColaboradores, fColaboradores[Admissão (sim)] <= _d && ( ISBLANK ( fColaboradores[Saída (sim)] ) || fColaboradores[Saída (sim)] > _d ) ) ) )
+		formatString: #,0
+		displayFolder: 0 Tamanho
+		lineageTag: c67a13c2-7958-59a6-8a3f-13d0182b533a
+
+	/// Saídas no período (sim). Esperado 2025: 2.214.
+	measure Desligamentos =
+			VAR _ini = DATE ( YEAR ( MIN ( dMes[Fim do mês] ) ), MONTH ( MIN ( dMes[Fim do mês] ) ), 1 )
+			VAR _fim = MAX ( dMes[Fim do mês] )
+			RETURN COUNTROWS ( FILTER ( fColaboradores, fColaboradores[Saída (sim)] >= _ini && fColaboradores[Saída (sim)] <= _fim ) )
+		formatString: #,0
+		displayFolder: 0 Tamanho
+		lineageTag: 2bff29a0-9856-5255-9a67-2bfd6cdbe7e3
+
+	/// Admissões no período (sim). Esperado 2025: 2.106.
+	measure Admissões =
+			VAR _ini = DATE ( YEAR ( MIN ( dMes[Fim do mês] ) ), MONTH ( MIN ( dMes[Fim do mês] ) ), 1 )
+			VAR _fim = MAX ( dMes[Fim do mês] )
+			RETURN COUNTROWS ( FILTER ( fColaboradores, fColaboradores[Admissão (sim)] >= _ini && fColaboradores[Admissão (sim)] <= _fim ) )
+		formatString: #,0
+		displayFolder: 0 Tamanho
+		lineageTag: 2969d0ae-20a5-5a98-9c95-45a44fdd610c
+
+	/// Roxo nas voluntárias.
+	measure 'Cor · Tipo de saída' = IF ( SELECTEDVALUE ( fColaboradores[Tipo de saída (sim)] ) = "Voluntária", "#7C3AED", "#CBD2DC" )
+		displayFolder: 8 Textos e cores
+		lineageTag: 81a62e01-dbfd-5bda-b89c-d192eb514545
+
+	/// Desligamentos / headcount médio (sim). Esperado: 16,0%.
+	measure 'Turnover 2025' = DIVIDE ( [Desligamentos], [Headcount médio 2025] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 0 Tamanho
+		lineageTag: 63596759-0427-58ae-8df3-26142adca20e
+
+	/// Esperado: 13,5%.
+	measure 'Turnover voluntário' = DIVIDE ( CALCULATE ( [Desligamentos], fColaboradores[Tipo de saída (sim)] = "Voluntária" ), [Headcount médio 2025] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 0 Tamanho
+		lineageTag: 4256fae9-8f44-5df7-aa08-b9b1fabd4adb
+
+	/// Esperado: 2,5%.
+	measure 'Turnover involuntário' = DIVIDE ( CALCULATE ( [Desligamentos], fColaboradores[Tipo de saída (sim)] = "Involuntária" ), [Headcount médio 2025] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 0 Tamanho
+		lineageTag: 88bde007-cf34-523a-9582-1d366a0aaee9
+
+	/// Saída de alto desempenho / headcount médio. Esperado: 7,7%.
+	measure 'Turnover lamentável' = DIVIDE ( CALCULATE ( [Desligamentos], fColaboradores[Saída lamentável] = 1 ), [Headcount médio 2025] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 0 Tamanho
+		lineageTag: 6a618703-28ea-522b-ae62-1f9aa14c6790
+
+	/// Esperado: 84%.
+	measure '% voluntárias' = DIVIDE ( CALCULATE ( [Desligamentos], fColaboradores[Tipo de saída (sim)] = "Voluntária" ), [Desligamentos] )
+		formatString: 0%;-0%;0%
+		displayFolder: 0 Tamanho
+		lineageTag: cef13224-0860-54dd-878a-0717eeec62d4
+
+	/// Contratados em 2024 que saíram em até 12 meses (sim). Esperado: 8,7%.
+	measure 'Saída no 1º ano' =
+			VAR _c = FILTER ( fColaboradores, fColaboradores[Origem] = "Novo contratado (sim)" && YEAR ( fColaboradores[Admissão (sim)] ) = 2024 )
+			RETURN DIVIDE ( COUNTROWS ( FILTER ( _c, NOT ISBLANK ( fColaboradores[Saída (sim)] ) && fColaboradores[Saída (sim)] - fColaboradores[Admissão (sim)] <= 365 ) ), COUNTROWS ( _c ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 0 Tamanho
+		lineageTag: f2bb4410-83ec-50f6-a6b2-aa2d4b545e07
+
+	/// Saídas 2025 / média do headcount no início e no fim (sim).
+	measure 'Turnover por departamento' =
+			VAR _ini = COUNTROWS ( FILTER ( fColaboradores, fColaboradores[Admissão (sim)] <= DATE ( 2024, 12, 31 ) && ( ISBLANK ( fColaboradores[Saída (sim)] ) || fColaboradores[Saída (sim)] > DATE ( 2024, 12, 31 ) ) ) )
+			VAR _fim = COUNTROWS ( FILTER ( fColaboradores, fColaboradores[Admissão (sim)] <= DATE ( 2025, 12, 31 ) && ( ISBLANK ( fColaboradores[Saída (sim)] ) || fColaboradores[Saída (sim)] > DATE ( 2025, 12, 31 ) ) ) )
+			RETURN DIVIDE ( CALCULATE ( [Desligamentos], REMOVEFILTERS ( dMes ) ), ( _ini + _fim ) / 2 )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 0 Tamanho
+		lineageTag: 70c488e1-8c4c-580f-9c8f-d93f439d3a68
+
+	/// Roxo acima da média da empresa.
+	measure 'Cor · Departamento' = IF ( [Turnover por departamento] > CALCULATE ( [Turnover por departamento], REMOVEFILTERS ( fColaboradores[Departamento] ) ), "#7C3AED", "#CBD2DC" )
+		displayFolder: 8 Textos e cores
+		lineageTag: 74ac5e6c-80e9-5602-9a20-23c9cece4675
+
+	/// Sobrecarga + subutilização nas saídas. Esperado: 50%.
+	measure '% das saídas nos extremos' = DIVIDE ( CALCULATE ( [Saídas], fColaboradores[Perfil de carga] IN { "Sobrecarga", "Subutilização" } ), [Saídas] )
+		formatString: 0%;-0%;0%
+		displayFolder: 3 Por que sai
+		lineageTag: 3ce77d46-2f20-58e3-9347-2809334127a6
+
+	/// Razão entre as taxas. Esperado: 4,2×.
+	measure 'Salário baixo × alto' = DIVIDE ( CALCULATE ( [Taxa de saída], fColaboradores[Faixa salarial] = "Baixa" ), CALCULATE ( [Taxa de saída], fColaboradores[Faixa salarial] = "Alta" ) )
+		formatString: 0.0"×"
+		displayFolder: 3 Por que sai
+		lineageTag: 7b688ca7-b934-58f7-9b52-a666b15ce5bd
+
+	/// Taxa por número de projetos (oculta grupos pequenos).
+	measure 'Taxa de saída por projetos' = [Taxa de saída (n ≥ 15)]
+		formatString: 0%;-0%;0%
+		displayFolder: 3 Por que sai
+		lineageTag: be290a42-ee38-5cf2-b2f8-f49b45e38c11
+
+	/// Roxo acima da taxa média do recorte.
+	measure 'Cor · Satisfação' = IF ( [Taxa de saída] > CALCULATE ( [Taxa de saída], REMOVEFILTERS ( fColaboradores[Satisfação (faixa)] ) ), "#7C3AED", "#CBD2DC" )
+		displayFolder: 8 Textos e cores
+		lineageTag: a87b3966-fe23-53c8-b8af-3101a2b4c58f
+
+	/// Roxo nos extremos de projetos.
+	measure 'Cor · Projetos' = IF ( SELECTEDVALUE ( fColaboradores[Projetos] ) IN { 2, 6, 7 }, "#7C3AED", "#CBD2DC" )
+		displayFolder: 8 Textos e cores
+		lineageTag: 792a5437-f9b3-5fca-9140-5ec8ec08be65
+
+	/// Variação do headcount em 2025 (sim). Esperado: -0,8%.
+	measure 'Variação do quadro' =
+			VAR _i = COUNTROWS ( FILTER ( fColaboradores, fColaboradores[Admissão (sim)] <= DATE ( 2024, 12, 31 ) && ( ISBLANK ( fColaboradores[Saída (sim)] ) || fColaboradores[Saída (sim)] > DATE ( 2024, 12, 31 ) ) ) )
+			VAR _f = COUNTROWS ( FILTER ( fColaboradores, fColaboradores[Admissão (sim)] <= DATE ( 2025, 12, 31 ) && ( ISBLANK ( fColaboradores[Saída (sim)] ) || fColaboradores[Saída (sim)] > DATE ( 2025, 12, 31 ) ) ) )
+			RETURN DIVIDE ( _f - _i, _i )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 0 Tamanho
+		lineageTag: 00866038-4e67-5389-b6f3-165cdd223fe5
+
+	/// Custo das saídas do mês, R$ mi (sim). Soma do ano: 121,9.
+	measure 'Custo no mês' =
+			VAR _fim = MAX ( dMes[Fim do mês] )
+			VAR _ini = DATE ( YEAR ( MIN ( dMes[Fim do mês] ) ), MONTH ( MIN ( dMes[Fim do mês] ) ), 1 )
+			RETURN CALCULATE ( SUM ( fColaboradores[Custo de reposição (sim)] ), fColaboradores[Origem] = "Base", fColaboradores[Saiu] = 1, fColaboradores[Saída (sim)] >= _ini, fColaboradores[Saída (sim)] <= _fim ) / 1000000
+		formatString: 0.0
+		displayFolder: 4 Custo
+		lineageTag: 5febb295-b7b2-5425-a039-e68da3561a6d
+
+	/// Custo de reposição sem o prefixo, para rótulos curtos.
+	measure 'Custo em R$ mi' = [Custo de reposição]
+		formatString: 0.0
+		displayFolder: 4 Custo
+		lineageTag: 07664a8a-c0b2-5ec6-9756-bd1c5424c842
+
+	/// Custo com 50% do salário anual, R$ mi. Esperado: 71,9.
+	measure 'Premissa · 50%' = [Custo · conservador (50%)]
+		formatString: 0.0
+		displayFolder: 4 Custo
+		lineageTag: 11fc3faa-6355-527e-af21-b8b483eb8e95
+
+	/// Custo com 100% do salário anual, R$ mi. Esperado: 143,8.
+	measure 'Premissa · 100%' = [Custo · alto (100%)]
+		formatString: 0.0
+		displayFolder: 4 Custo
+		lineageTag: 6445a93a-0bac-54a1-b376-59e761b0e6b2
+
+	/// Esperado: 56.
+	measure 'Ativos em nível crítico' = IF ( NOT ISBLANK ( [Colaboradores] ), CALCULATE ( [Ativos], fColaboradores[Nível de risco] = "Crítico" ) + 0 )
+		formatString: #,0
+		displayFolder: 5 Quem agir
+		lineageTag: 210977f7-23e1-5585-acbc-c4b63421579d
+
+	/// No cenário Base, esperado: R$ 2,17.
+	measure 'Melhor retorno' = MAXX ( VALUES ( pyCenarios[Alavanca] ), [Retorno por R$ 1 investido] )
+		formatString: "R$ "0.00
+		displayFolder: 6 Plano
+		lineageTag: f3da0ede-4c30-5736-a89a-1384481e3b29
+
+	/// No cenário Base, esperado: R$ 5,6 mi.
+	measure 'Melhor resultado líquido' = MAXX ( VALUES ( pyCenarios[Alavanca] ), [Resultado líquido] )
+		formatString: """R$ ""#,0.0"" mi"""
+		displayFolder: 6 Plano
+		lineageTag: 39cf9168-8c73-5cb9-8900-b8973ecf1907
+
+	/// No cenário Base, esperado: 2.
+	measure 'Alavancas que se pagam' = COUNTROWS ( FILTER ( VALUES ( pyCenarios[Alavanca] ), [Retorno por R$ 1 investido] >= 1 ) ) + 0
+		formatString: 0
+		displayFolder: 6 Plano
+		lineageTag: 8311cf1f-d70c-59fd-9f12-22bea0df9aab
+
+	/// No cenário Base, esperado: 524.
+	measure 'Pessoas na melhor alavanca' =
+			VAR _m = TOPN ( 1, VALUES ( pyCenarios[Alavanca] ), [Retorno por R$ 1 investido], DESC )
+			RETURN CALCULATE ( MAX ( pyCenarios[Pessoas] ), _m )
+		formatString: #,0
+		displayFolder: 6 Plano
+		lineageTag: 67fedad3-9e2e-5ae1-b1f0-ade2c3c14339
+
+	/// R$ mi.
+	measure 'Investimento (sim)' = SUM ( pyCenarios[Investimento] )
+		formatString: 0.0
+		displayFolder: 6 Plano
+		lineageTag: 504783ad-e750-514e-b496-94a14f3d11e3
+
+	/// R$ mi.
+	measure 'Economia (sim)' = SUM ( pyCenarios[Economia] )
+		formatString: 0.0
+		displayFolder: 6 Plano
+		lineageTag: 5063a198-130e-5de7-907f-c1d5eaa975c5
+
+	/// Retorno por R$ 1 no cenário Conservador.
+	measure 'Retorno · Conservador' = CALCULATE ( [Retorno por R$ 1 investido], REMOVEFILTERS ( pyCenarios[Cenário] ), pyCenarios[Cenário] = "Conservador" )
+		formatString: 0.00
+		displayFolder: 6 Plano
+		lineageTag: c896e2a6-b233-5a03-a9c2-c68751392ddd
+
+	/// Retorno por R$ 1 no cenário Base.
+	measure 'Retorno · Base' = CALCULATE ( [Retorno por R$ 1 investido], REMOVEFILTERS ( pyCenarios[Cenário] ), pyCenarios[Cenário] = "Base" )
+		formatString: 0.00
+		displayFolder: 6 Plano
+		lineageTag: dc7c3fc6-f364-522e-a264-d596e22b0d30
+
+	/// Retorno por R$ 1 no cenário Otimista.
+	measure 'Retorno · Otimista' = CALCULATE ( [Retorno por R$ 1 investido], REMOVEFILTERS ( pyCenarios[Cenário] ), pyCenarios[Cenário] = "Otimista" )
+		formatString: 0.00
+		displayFolder: 6 Plano
+		lineageTag: 5acd40b5-f9de-5d79-9531-ecea7601714f
+
+	/// Linhas do arquivo original menos a base. Esperado: 3.008.
+	measure 'Linhas duplicadas' = 14999 - CALCULATE ( COUNTROWS ( fColaboradores ), REMOVEFILTERS ( fColaboradores ), fColaboradores[Origem] = "Base" )
+		formatString: #,0
+		displayFolder: 7 Método
+		lineageTag: 366dc175-9197-5616-bc05-5a65cfc01c1f
+
+	/// AUC no holdout de 25%.
+	measure AUC = MAX ( pyModelos[AUC] )
+		formatString: 0.000
+		displayFolder: 7 Método
+		lineageTag: 44220d2b-6acd-59a4-b21f-26848b77388a
+
+	/// Esperado: 0,98.
+	measure 'AUC do modelo' = CALCULATE ( [AUC], pyModelos[Modelo] = "XGBoost" )
+		formatString: 0.00
+		displayFolder: 7 Método
+		lineageTag: 8a6656fd-f52b-594b-9ca8-941f8ee5f60a
+
+	/// Esperado: 6.
+	measure 'Critérios de realismo' = COUNTROWS ( FILTER ( pyRealismo, pyRealismo[Resultado] = "Passou" ) ) + 0
+		formatString: 0
+		displayFolder: 7 Método
+		lineageTag: a8dd9682-bbc7-5030-96df-55a3ea7ee5df
+
+	/// Diferença de taxa de saída, em p.p.
+	measure 'Diferença de taxa (p.p.)' = MAX ( pyDescartadas[Diferença (p.p.)] )
+		formatString: 0.0
+		displayFolder: 7 Método
+		lineageTag: 28703fe3-66ea-57dc-8d4e-d83ffa6b7813
+
+	/// Roxo quando o IC 95% não cruza o zero.
+	measure 'Cor · Teste' = IF ( MAX ( pyDescartadas[IC inferior] ) > 0 || MAX ( pyDescartadas[IC superior] ) < 0, "#7C3AED", "#CBD2DC" )
+		displayFolder: 8 Textos e cores
+		lineageTag: 4f80e91a-04d8-5820-bf84-1a344aa694ae
+
+	/// Tom do mapa de árvore por tamanho da área.
+	measure 'Cor · Porte da área' =
+			VAR _r = RANKX ( ALLSELECTED ( fColaboradores[Departamento] ), [Colaboradores] )
+			RETURN SWITCH ( TRUE (), _r <= 2, "#5B21B6", _r <= 4, "#7C3AED", "#8B5CF6" )
+		displayFolder: 8 Textos e cores
+		lineageTag: 1a8521b2-938a-58c2-acdb-a9712d2d577b
+
+	/// Título dinâmico.
+	measure 'Título · O caso' = FORMAT ( [Turnover 2025], "0.0%", "pt-BR" ) & " das pessoas saíram em 2025; " & FORMAT ( [% lamentáveis nas saídas], "0%", "pt-BR" ) & " das saídas eram de alto desempenho"
+		displayFolder: 8 Textos e cores
+		lineageTag: 81cc845a-cd5a-5de4-b186-9494a4f93b89
+
+	/// Título dinâmico.
+	measure 'Título · Tamanho' =
+			VAR _v = [Variação do quadro]
+			RETURN "Entraram " & FORMAT ( [Admissões] + 0, "#,0", "pt-BR" ) & " e saíram " & FORMAT ( [Desligamentos] + 0, "#,0", "pt-BR" ) & " pessoas em 2025: o quadro " & IF ( _v < 0, "encolheu ", "cresceu " ) & FORMAT ( ABS ( _v ), "0.0%", "pt-BR" )
+		displayFolder: 8 Textos e cores
+		lineageTag: 7a5ae0fa-6722-5bbf-87b6-3587a5d97bab
+
+	/// Título dinâmico.
+	measure 'Título · Quem sai' = IF ( ISBLANK ( [Saídas] ), "Sem saídas neste recorte", FORMAT ( [% lamentáveis nas saídas], "0%", "pt-BR" ) & " de quem saiu tinha avaliação alta: " & FORMAT ( [Saídas lamentáveis] + 0, "#,0", "pt-BR" ) & " saídas lamentáveis" )
+		displayFolder: 8 Textos e cores
+		lineageTag: a3f071aa-1d7f-5bdd-bd24-597222d5b70b
+
+	/// Título dinâmico.
+	measure 'Título · Por que sai' = IF ( ISBLANK ( [Saídas] ), "Sem saídas neste recorte", FORMAT ( [% das saídas nos extremos], "0%", "pt-BR" ) & " das saídas vêm dos extremos de carga; " & FORMAT ( [% das saídas entre 3 e 6 anos], "0%", "pt-BR" ) & " ocorrem entre o 3º e o 6º ano" )
+		displayFolder: 8 Textos e cores
+		lineageTag: 6a87583d-8b1b-5338-ba23-d31b2f788de2
+
+	/// Título dinâmico.
+	measure 'Título · Custo' = IF ( ISBLANK ( [Saídas] ), "Sem saídas neste recorte", "Repor quem saiu custa R$ " & FORMAT ( [Custo de reposição], "#,0.0", "pt-BR" ) & " mi; " & FORMAT ( [% do custo em lamentáveis], "0%", "pt-BR" ) & " vem de pessoas de alto desempenho" )
+		displayFolder: 8 Textos e cores
+		lineageTag: e0310586-d42e-576c-adbc-24e964fe9e79
+
+	/// Título dinâmico.
+	measure 'Título · Quem agir' = IF ( [Ativos em risco alto ou crítico] = 0, "Nenhum ativo em risco alto ou crítico neste recorte", FORMAT ( [Ativos em risco alto ou crítico], "#,0", "pt-BR" ) & " ativos se parecem com quem já saiu; " & FORMAT ( [Ativos em nível crítico] + 0, "#,0", "pt-BR" ) & " em nível crítico" )
+		displayFolder: 8 Textos e cores
+		lineageTag: 9a136109-73c1-5880-9d5c-b3a9b9c91f6e
+
+	/// Título dinâmico.
+	measure 'Título · Plano' =
+			VAR _m = TOPN ( 1, VALUES ( pyCenarios[Alavanca] ), [Retorno por R$ 1 investido], DESC )
+			RETURN "R$ " & FORMAT ( [Melhor retorno], "0.00", "pt-BR" ) & " de volta por R$ 1: " & LOWER ( CALCULATE ( MAX ( pyCenarios[Ação] ), _m ) )
+		displayFolder: 8 Textos e cores
+		lineageTag: 9187fb0d-61ee-5ca9-80c3-3cd2b76f2bc4
+
+	/// Título da página Método.
+	measure 'Título · Método' = "O que foi testado, o que pesou e o que é simulado"
+		displayFolder: 8 Textos e cores
+		lineageTag: 018d58e3-1b3c-5b39-983f-bcd30a90ac57
+
+	/// Descreve o recorte filtrado.
+	measure Recorte =
+			VAR _d = IF ( ISFILTERED ( fColaboradores[Departamento] ), CONCATENATEX ( VALUES ( fColaboradores[Departamento] ), fColaboradores[Departamento], ", " ), "todos os departamentos" )
+			VAR _s = IF ( ISFILTERED ( fColaboradores[Faixa salarial] ), "salário " & LOWER ( CONCATENATEX ( VALUES ( fColaboradores[Faixa salarial] ), fColaboradores[Faixa salarial], ", " ) ), "todas as faixas salariais" )
+			RETURN FORMAT ( [Colaboradores] + 0, "#,0", "pt-BR" ) & " pessoas na base · " & _d & " · " & _s
+		displayFolder: 8 Textos e cores
+		lineageTag: 382d4fde-b77d-5d41-8a4f-3246a513dc58
+
+	/// Recorte e limite de uso do score.
+	measure 'Recorte · Quem agir' = [Recorte] & " · o score orienta conversa, não decisão"
+		displayFolder: 8 Textos e cores
+		lineageTag: 2cfab386-1c2c-5e5b-b475-e0a20fa90a7a
+
+	/// Cenário escolhido.
+	measure 'Recorte · Plano' = "Cenário " & SELECTEDVALUE ( pyCenarios[Cenário], "não escolhido" ) & " · estimativa sobre as saídas de 2025, empresa toda"
+		displayFolder: 8 Textos e cores
+		lineageTag: 662669bf-0571-5e0f-a6b8-901f7160b11c
+
+	/// Fonte.
+	measure 'Recorte · Método' = "Fonte: HR_comma_sep, base pública e sintética · custos, datas e contratações são simulados"
+		displayFolder: 8 Textos e cores
+		lineageTag: 44fd46f0-4bdc-52bc-aa65-9618c9a15748
+
+	/// Economia / investimento no cenário. Base: 2,17 / 1,51 / 0,43.
+	measure 'Retorno por R$ 1 investido' = MAX ( pyCenarios[Retorno por R$ 1] )
+		formatString: "R$ "0.00
+		displayFolder: 6 Plano
+		lineageTag: 93510871-35ce-5494-ab58-2eeab8466fd4
+
+	/// Economia − investimento, R$ mi.
+	measure 'Resultado líquido' = SUM ( pyCenarios[Líquido] )
+		formatString: """R$ ""#,0.0"" mi"""
+		displayFolder: 6 Plano
+		lineageTag: b291a694-9224-542b-8342-d8eabf5c3f7f
+
+	/// Roxo quando a ação se paga.
+	measure 'Cor · Retorno' = IF ( [Retorno por R$ 1 investido] >= 1, "#7C3AED", "#CBD2DC" )
+		displayFolder: 8 Textos e cores
+		lineageTag: 51013e50-bf9e-51d5-bfb5-783b0544f312
+
+	/// Probabilidade média prevista no decil.
+	measure 'Previsto (decil)' = MAX ( pyCalibracao[Previsto] )
+		formatString: 0%;-0%;0%
+		displayFolder: 7 Método
+		lineageTag: fd1d2cca-df23-5631-abac-c913f0240d84
+
+	/// Taxa real de saída no decil.
+	measure 'Observado (decil)' = MAX ( pyCalibracao[Observado] )
+		formatString: 0%;-0%;0%
+		displayFolder: 7 Método
+		lineageTag: cdc41c27-07ff-500b-a651-03d21d7e3600
+
+	column Medidas
+		dataType: string
+		isHidden
+		lineageTag: bdb3072f-a1c2-55af-a555-2668140b6c45
+		summarizeBy: none
+		sourceColumn: [Medidas]
+
+		annotation SummarizationSetBy = User
+
+	partition _Medidas = calculated
+		mode: import
+		source = ROW ( "Medidas", "" )
+

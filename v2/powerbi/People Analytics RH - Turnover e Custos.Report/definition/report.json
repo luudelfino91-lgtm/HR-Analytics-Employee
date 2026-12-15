@@ -1,0 +1,121 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.5.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY24SU10",
+      "reportVersionAtImport": {
+        "visual": "2.15.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      },
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "tema_meitheal.json",
+      "reportVersionAtImport": {
+        "visual": "2.15.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      },
+      "type": "RegisteredResources"
+    }
+  },
+  "objects": {
+    "section": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "CY24SU10",
+          "path": "BaseThemes/CY24SU10.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "ato1_tamanho.png",
+          "path": "ato1_tamanho.png",
+          "type": "Image"
+        },
+        {
+          "name": "ato2_quem_sai.png",
+          "path": "ato2_quem_sai.png",
+          "type": "Image"
+        },
+        {
+          "name": "ato3_por_que.png",
+          "path": "ato3_por_que.png",
+          "type": "Image"
+        },
+        {
+          "name": "ato4_custo.png",
+          "path": "ato4_custo.png",
+          "type": "Image"
+        },
+        {
+          "name": "ato5_quem_agir.png",
+          "path": "ato5_quem_agir.png",
+          "type": "Image"
+        },
+        {
+          "name": "ato6_plano.png",
+          "path": "ato6_plano.png",
+          "type": "Image"
+        },
+        {
+          "name": "metodo.png",
+          "path": "metodo.png",
+          "type": "Image"
+        },
+        {
+          "name": "o_caso.png",
+          "path": "o_caso.png",
+          "type": "Image"
+        },
+        {
+          "name": "tema_meitheal.json",
+          "path": "tema_meitheal.json",
+          "type": "CustomTheme"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true
+  }
+}

@@ -1,0 +1,40 @@
+/// S1 (Python): teste de realismo da camada simulada B2.
+table pyRealismo
+	lineageTag: f1da0406-9cf1-574c-b777-0d2614967c50
+
+	column Critério
+		dataType: string
+		lineageTag: 4f723caf-fd6c-58d7-9952-0b68dcdd533d
+		summarizeBy: none
+		sourceColumn: Critério
+
+		annotation SummarizationSetBy = User
+
+	column Resultado
+		dataType: string
+		lineageTag: 812ee00c-26f4-5713-9224-b25640e9f578
+		summarizeBy: none
+		sourceColumn: Resultado
+
+		annotation SummarizationSetBy = User
+
+	column Valor
+		dataType: string
+		lineageTag: 3e6065d1-d460-5fb2-a05b-0637c04c9bdf
+		summarizeBy: none
+		sourceColumn: Valor
+
+		annotation SummarizationSetBy = User
+
+	partition pyRealismo = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents(PastaDados & "pyRealismo.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(Cabecalho, {{"Critério", type text}, {"Resultado", type text}, {"Valor", type text}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

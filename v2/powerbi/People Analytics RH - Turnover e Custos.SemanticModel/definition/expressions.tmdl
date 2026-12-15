@@ -1,0 +1,6 @@
+/// Pasta dos CSVs gerados por v2/analytics/E1_exportar_powerbi.py. Troque aqui se o projeto mudar de lugar.
+expression PastaDados = "C:\HR-Analytics-Employee\v2\dados\powerbi\" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: 5646b93f-aed8-5dc7-b026-502110c1547d
+
+	annotation PBI_ResultType = Text
+

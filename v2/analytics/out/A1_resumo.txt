@@ -1,0 +1,20 @@
+Linhas: 11991 | ativos: 10000 | saídas: 1991
+Nulos: 0
+Tempo de casa: mín 2 máx 10 | valores: [np.int64(2), np.int64(3), np.int64(4), np.int64(5), np.int64(6), np.int64(7), np.int64(8), np.int64(10)]
+
+Regras quase fixas:
+                  regra    n  taxa_saida_%
+     number_project = 7  145         100.0
+ time_spend_company = 7   94           0.0
+ time_spend_company = 8   81           0.0
+time_spend_company = 10  107           0.0
+ time_spend_company = 2 2910           1.1
+           horas >= 290  171         100.0
+     satisfação <= 0,11  501         100.0
+KS uniforme · satisfaction_level (ativos): D=0.261
+KS uniforme · last_evaluation (ativos): D=0.138
+KS uniforme · average_montly_hours (ativos): D=0.137
+Ilha burnout (sat<=0,11, aval>=0,77): 496 saídas (24.9%)
+Ilha desengajado (0,36<=sat<=0,46, 0,45<=aval<=0,57): 835 saídas (41.9%)
+Ilha disputado (sat>=0,72, aval>=0,76): 504 saídas (25.3%)
+Saídas dentro das 3 ilhas: 92.2%

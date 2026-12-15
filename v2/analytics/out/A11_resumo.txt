@@ -1,0 +1,12 @@
+                                      alavanca     cenario  pessoas  saidas_2025  investimento_R$_mi  economia_R$_mi  liquido_R$_mi  retorno_por_R$1
+   Aliviar a sobrecarga (≥250 h e ≥6 projetos) Conservador      524          437                8.00            5.95          -2.05             0.74
+   Aliviar a sobrecarga (≥250 h e ≥6 projetos)        Base      524          437                4.80           10.42           5.62             2.17
+   Aliviar a sobrecarga (≥250 h e ≥6 projetos)    Otimista      524          437                3.20           14.88          11.68             4.65
+Reengajar subutilizados (<150 h e ≤2 projetos) Conservador      747          558               10.97            5.68          -5.29             0.52
+Reengajar subutilizados (<150 h e ≤2 projetos)        Base      747          558                6.58            9.94           3.36             1.51
+Reengajar subutilizados (<150 h e ≤2 projetos)    Otimista      747          558                4.39           14.20           9.81             3.24
+    Carreira para alto desempenho com 3–6 anos Conservador     3621          622               59.47            8.69         -50.77             0.15
+    Carreira para alto desempenho com 3–6 anos        Base     3621          622               35.68           15.22         -20.47             0.43
+    Carreira para alto desempenho com 3–6 anos    Otimista     3621          622               23.79           21.74          -2.05             0.91
+
+Premissas: custo da ação (% do salário anual) e chance de funcionar: conservador 20%/20%, base 12%/35%, otimista 8%/50% (mesmas da v1).

@@ -1,0 +1,15 @@
+Taxa de saída da base: 16.6%
+Saída lamentável por corte de avaliação:
+ corte_avaliacao  pct_base_alto_desempenho  saidas_lamentaveis  pct_das_saidas  taxa_saida_alto_desempenho_%
+            0.70                     53.61                1087           54.60                         16.91
+            0.75                     45.66                1067           53.59                         19.49
+            0.80                     37.41                 988           49.62                         22.02
+
+Estrela insatisfeita (aval >= 0,75 e sat <= 0,25): n=833, saída 60.7% (IC 57.4–64.0), 3.66x a base
+Diferença contra o resto: 47.4 p.p. (IC 44.0 a 50.8)
+
+Médias por situação:
+      satisfaction_level  last_evaluation  number_project  average_montly_hours  time_spend_company
+left                                                                                               
+0                  0.667            0.716           3.787               198.943               3.262
+1                  0.440            0.722           3.883               208.162               3.881

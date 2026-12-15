@@ -1,0 +1,312 @@
+/// Uma linha por colaborador: 11.991 da base sem duplicatas + 4.112 novos contratados simulados (2024–2025). Colunas (sim) são simuladas.
+table fColaboradores
+	lineageTag: 361cd070-a85e-5ca3-9a12-68aec7a50983
+
+	column ID
+		dataType: string
+		lineageTag: 2f33b5cd-92ed-5809-8dd4-144ae67d9178
+		summarizeBy: none
+		sourceColumn: ID
+
+		annotation SummarizationSetBy = User
+
+	column Origem
+		dataType: string
+		lineageTag: 0901e818-07f4-509b-b71e-7382d4d5210d
+		summarizeBy: none
+		sourceColumn: Origem
+
+		annotation SummarizationSetBy = User
+
+	column Departamento
+		dataType: string
+		lineageTag: d7e3c416-49b4-54d0-a7c9-14449457caf0
+		summarizeBy: none
+		sourceColumn: Departamento
+
+		annotation SummarizationSetBy = User
+
+	column 'Faixa salarial'
+		dataType: string
+		lineageTag: aaff9d39-7516-53ff-8478-579368411052
+		summarizeBy: none
+		sourceColumn: Faixa salarial
+		sortByColumn: 'Ordem faixa salarial'
+
+		annotation SummarizationSetBy = User
+
+	column 'Ordem faixa salarial'
+		dataType: int64
+		isHidden
+		lineageTag: 04b9083e-8793-5d73-aff1-1e97f11974c0
+		summarizeBy: none
+		sourceColumn: Ordem faixa salarial
+
+		annotation SummarizationSetBy = User
+
+	column 'Gestor (sim)'
+		dataType: string
+		lineageTag: d39f1e6d-d52d-5e45-9206-856f582c7155
+		summarizeBy: none
+		sourceColumn: Gestor (sim)
+
+		annotation SummarizationSetBy = User
+
+	column 'Admissão (sim)'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 18d0f257-90ff-5c8a-81eb-0d3f428d2e12
+		summarizeBy: none
+		sourceColumn: Admissão (sim)
+
+		variation Variation
+			isDefault
+			relationship: e91deb85-9c62-4d61-a78f-cfddf59dc147
+			defaultHierarchy: LocalDateTable_90d7ed11-7b1c-4923-8f73-0e0932736e5e.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Saída (sim)'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 680f8065-3eb0-5b6b-8e18-05154eb87970
+		summarizeBy: none
+		sourceColumn: Saída (sim)
+
+		variation Variation
+			isDefault
+			relationship: a2b800c8-6c16-4109-9a2b-d7daf330574b
+			defaultHierarchy: LocalDateTable_a52fe871-dd0f-4421-a582-17093f2b1e53.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Saiu
+		dataType: int64
+		lineageTag: 94b24972-2ef7-59b2-af74-ede950949974
+		summarizeBy: none
+		sourceColumn: Saiu
+
+		annotation SummarizationSetBy = User
+
+	column 'Tipo de saída (sim)'
+		dataType: string
+		lineageTag: ea486747-25b2-506d-b663-6227044b1883
+		summarizeBy: none
+		sourceColumn: Tipo de saída (sim)
+
+		annotation SummarizationSetBy = User
+
+	column 'Saída lamentável'
+		dataType: int64
+		lineageTag: 62632534-d782-5f27-819c-b62746c3615a
+		summarizeBy: none
+		sourceColumn: Saída lamentável
+
+		annotation SummarizationSetBy = User
+
+	column Satisfação
+		dataType: double
+		formatString: 0.00
+		lineageTag: bfd8d89a-bedb-5656-a89b-8041607fc7d5
+		summarizeBy: none
+		sourceColumn: Satisfação
+
+		annotation SummarizationSetBy = User
+
+	column Avaliação
+		dataType: double
+		formatString: 0.00
+		lineageTag: 93649909-b953-5137-98b5-af2c99621265
+		summarizeBy: none
+		sourceColumn: Avaliação
+
+		annotation SummarizationSetBy = User
+
+	column Projetos
+		dataType: int64
+		lineageTag: 41c419e0-ea7c-5665-a513-20c7187c4eba
+		summarizeBy: none
+		sourceColumn: Projetos
+
+		annotation SummarizationSetBy = User
+
+	column 'Horas mensais'
+		dataType: int64
+		lineageTag: bfcd8d4a-8663-5290-82a6-7f8410d7fc5e
+		summarizeBy: none
+		sourceColumn: Horas mensais
+
+		annotation SummarizationSetBy = User
+
+	column 'Anos de casa'
+		dataType: int64
+		lineageTag: 4f66ffd1-fe5f-5fe4-8dc3-ad4d7ccfa92a
+		summarizeBy: none
+		sourceColumn: Anos de casa
+
+		annotation SummarizationSetBy = User
+
+	column Acidente
+		dataType: int64
+		lineageTag: b5067905-21e5-5482-a504-02ec57591034
+		summarizeBy: none
+		sourceColumn: Acidente
+
+		annotation SummarizationSetBy = User
+
+	column 'Promovido 5 anos'
+		dataType: int64
+		lineageTag: 2f0d6707-72d7-5e64-9aa3-020261a62ae5
+		summarizeBy: none
+		sourceColumn: Promovido 5 anos
+
+		annotation SummarizationSetBy = User
+
+	column 'Score de risco'
+		dataType: double
+		formatString: 0%
+		lineageTag: 1770eece-8cdb-5044-928e-a6e4ce240ab8
+		summarizeBy: none
+		sourceColumn: Score de risco
+
+		annotation SummarizationSetBy = User
+
+	column 'Perfil de saída'
+		dataType: string
+		lineageTag: 5de66ca0-eaff-5483-b34f-f55bb8e411fe
+		summarizeBy: none
+		sourceColumn: Perfil de saída
+
+		annotation SummarizationSetBy = User
+
+	column 'Salário anual (sim)'
+		dataType: double
+		formatString: "R$ "#,0
+		lineageTag: 2b0c4322-5c68-5131-bdd1-3522af95c7e7
+		summarizeBy: none
+		sourceColumn: Salário anual (sim)
+
+		annotation SummarizationSetBy = User
+
+	column 'Custo de reposição (sim)'
+		dataType: double
+		formatString: "R$ "#,0
+		lineageTag: da5c3607-f870-5ecc-80b4-4a89f61eb521
+		summarizeBy: none
+		sourceColumn: Custo de reposição (sim)
+
+		annotation SummarizationSetBy = User
+
+	column 'Faixa de horas'
+		dataType: string
+		lineageTag: 6aee5f3a-f64b-5b77-8fd8-32b9615946fc
+		summarizeBy: none
+		sourceColumn: Faixa de horas
+		sortByColumn: 'Ordem faixa de horas'
+
+		annotation SummarizationSetBy = User
+
+	column 'Ordem faixa de horas'
+		dataType: int64
+		isHidden
+		lineageTag: da397836-9e5d-519d-acf6-b32984ac6a8d
+		summarizeBy: none
+		sourceColumn: Ordem faixa de horas
+
+		annotation SummarizationSetBy = User
+
+	column 'Anos de casa (grupo)'
+		dataType: string
+		lineageTag: ad3f410c-d83d-51da-ac8b-98deb0c683fa
+		summarizeBy: none
+		sourceColumn: Anos de casa (grupo)
+		sortByColumn: 'Ordem anos de casa'
+
+		annotation SummarizationSetBy = User
+
+	column 'Ordem anos de casa'
+		dataType: int64
+		isHidden
+		lineageTag: d85dbdb5-7dec-5b2b-8f9c-45d2a36bc91e
+		summarizeBy: none
+		sourceColumn: Ordem anos de casa
+
+		annotation SummarizationSetBy = User
+
+	column 'Perfil de carga'
+		dataType: string
+		lineageTag: 13eadcf3-cb9b-5501-aa82-9d94977a8a49
+		summarizeBy: none
+		sourceColumn: Perfil de carga
+
+		annotation SummarizationSetBy = User
+
+	column Desempenho
+		dataType: string
+		lineageTag: 4b0c50fc-6a54-5540-a337-03def6b47b09
+		summarizeBy: none
+		sourceColumn: Desempenho
+
+		annotation SummarizationSetBy = User
+
+	column Situação
+		dataType: string
+		lineageTag: 03110ec7-068d-56aa-9770-748394a94214
+		summarizeBy: none
+		sourceColumn: Situação
+
+		annotation SummarizationSetBy = User
+
+	column 'Nível de risco'
+		dataType: string
+		lineageTag: cb80beeb-a273-5b95-b193-a7282581ddcc
+		summarizeBy: none
+		sourceColumn: Nível de risco
+		sortByColumn: 'Ordem nível de risco'
+
+		annotation SummarizationSetBy = User
+
+	column 'Ordem nível de risco'
+		dataType: int64
+		isHidden
+		lineageTag: c1ba72d9-9f2b-5dfe-b692-18bab40bb46f
+		summarizeBy: none
+		sourceColumn: Ordem nível de risco
+
+		annotation SummarizationSetBy = User
+
+	column Perfil
+		dataType: string
+		lineageTag: da2d2a1d-d845-5412-a796-6686016ca7bf
+		summarizeBy: none
+		sourceColumn: Perfil
+
+		annotation SummarizationSetBy = User
+
+	column 'Satisfação (faixa)'
+		dataType: double
+		formatString: 0.0
+		lineageTag: 35cd7e1d-2ce8-5381-a767-d68f4816623b
+		summarizeBy: none
+		sourceColumn: Satisfação (faixa)
+
+		annotation SummarizationSetBy = User
+
+	partition fColaboradores = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents(PastaDados & "fColaboradores.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(Cabecalho, {{"ID", type text}, {"Origem", type text}, {"Departamento", type text}, {"Faixa salarial", type text}, {"Ordem faixa salarial", Int64.Type}, {"Gestor (sim)", type text}, {"Admissão (sim)", type date}, {"Saída (sim)", type date}, {"Saiu", Int64.Type}, {"Tipo de saída (sim)", type text}, {"Saída lamentável", Int64.Type}, {"Satisfação", type number}, {"Avaliação", type number}, {"Projetos", Int64.Type}, {"Horas mensais", Int64.Type}, {"Anos de casa", Int64.Type}, {"Acidente", Int64.Type}, {"Promovido 5 anos", Int64.Type}, {"Score de risco", type number}, {"Perfil de saída", type text}, {"Salário anual (sim)", type number}, {"Custo de reposição (sim)", type number}, {"Faixa de horas", type text}, {"Ordem faixa de horas", Int64.Type}, {"Anos de casa (grupo)", type text}, {"Ordem anos de casa", Int64.Type}, {"Perfil de carga", type text}, {"Desempenho", type text}, {"Situação", type text}, {"Nível de risco", type text}, {"Ordem nível de risco", Int64.Type}}, "en-US"),
+				    Curto = Table.AddColumn(Tipos, "Perfil", each if [#"Perfil de saída"] = null then null else Text.BeforeDelimiter([#"Perfil de saída"], " "), type text),
+				    Curto2 = Table.AddColumn(Curto, "Satisfação (faixa)", each if [Satisfação] = null then null else List.Min({9, Number.RoundDown(Number.Round([Satisfação] * 100) / 10)}) / 10, type number)
+				in
+				    Curto2
+
+	annotation PBI_ResultType = Table
+

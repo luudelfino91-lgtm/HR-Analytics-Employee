@@ -1,0 +1,14 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.1.0/schema.json",
+  "pageOrder": [
+    "o_caso",
+    "ato1_tamanho",
+    "ato2_quem_sai",
+    "ato3_por_que",
+    "ato4_custo",
+    "ato5_quem_agir",
+    "ato6_plano",
+    "metodo"
+  ],
+  "activePageName": "o_caso"
+}

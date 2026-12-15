@@ -1,0 +1,42 @@
+/// A7 (Python): previsto × observado por decil do score (validação cruzada).
+table pyCalibracao
+	lineageTag: 62218baa-64e4-5597-b5fa-a22037abe181
+
+	column Decil
+		dataType: int64
+		lineageTag: cc7c57f0-93d9-5d95-9262-26f77760fe1d
+		summarizeBy: none
+		sourceColumn: Decil
+
+		annotation SummarizationSetBy = User
+
+	column Previsto
+		dataType: double
+		formatString: 0%;-0%;0%
+		lineageTag: 80d5db6c-4581-5fea-8526-d5e8dc8ce399
+		summarizeBy: none
+		sourceColumn: Previsto
+
+		annotation SummarizationSetBy = User
+
+	column Observado
+		dataType: double
+		formatString: 0%;-0%;0%
+		lineageTag: fca4bc04-8df8-5908-bb08-2c7b1d2e55f0
+		summarizeBy: none
+		sourceColumn: Observado
+
+		annotation SummarizationSetBy = User
+
+	partition pyCalibracao = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents(PastaDados & "pyCalibracao.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(Cabecalho, {{"Decil", Int64.Type}, {"Previsto", type number}, {"Observado", type number}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

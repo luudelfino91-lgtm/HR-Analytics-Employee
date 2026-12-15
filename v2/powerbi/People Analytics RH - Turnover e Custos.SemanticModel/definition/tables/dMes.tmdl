@@ -1,0 +1,40 @@
+/// Meses de 2025 (desconectada): eixo e período das medidas de headcount e turnover simulados.
+table dMes
+	lineageTag: 7e18ca39-2937-5faf-854d-c6f790a2a932
+
+	column Mês
+		dataType: int64
+		isHidden
+		lineageTag: 0e25f382-fc8a-57e3-87c0-4defde7cf7eb
+		summarizeBy: none
+		sourceColumn: [Mês]
+
+		annotation SummarizationSetBy = User
+
+	column 'Fim do mês'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: a7df511b-22aa-586d-afae-6bef65f814ea
+		summarizeBy: none
+		sourceColumn: [Fim do mês]
+
+		variation Variation
+			isDefault
+			relationship: b7525715-244d-4690-8b00-be1643069b51
+			defaultHierarchy: LocalDateTable_4d2b4801-08da-40a7-951b-f652cb613913.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = User
+
+	column Rótulo
+		dataType: string
+		lineageTag: 9deb620e-e8f3-5fc6-8c49-ed6fb23da86f
+		summarizeBy: none
+		sourceColumn: [Rótulo]
+		sortByColumn: Mês
+
+		annotation SummarizationSetBy = User
+
+	partition dMes = calculated
+		mode: import
+		source = SELECTCOLUMNS ( GENERATESERIES ( 1, 12, 1 ), "Mês", [Value], "Fim do mês", EOMONTH ( DATE ( 2025, [Value], 1 ), 0 ), "Rótulo", FORMAT ( DATE ( 2025, [Value], 1 ), "mmm" ) )
+

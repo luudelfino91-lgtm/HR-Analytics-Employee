@@ -1,0 +1,95 @@
+/// A11 (Python): quanto valia agir em cada grupo em 2025, por cenário. R$ mi.
+table pyCenarios
+	lineageTag: 8e068dd4-f6d0-5576-8783-e13512f30fc0
+
+	column Alavanca
+		dataType: string
+		lineageTag: 98057b26-17f2-57fc-9446-8e661fd966be
+		summarizeBy: none
+		sourceColumn: Alavanca
+
+		annotation SummarizationSetBy = User
+
+	column Cenário
+		dataType: string
+		lineageTag: c705880d-e006-5592-8562-dca0bccafa64
+		summarizeBy: none
+		sourceColumn: Cenário
+
+		annotation SummarizationSetBy = User
+
+	column Pessoas
+		dataType: int64
+		formatString: #,0
+		lineageTag: 7dd9539e-57a8-5dbc-a474-22353238c179
+		summarizeBy: none
+		sourceColumn: Pessoas
+
+		annotation SummarizationSetBy = User
+
+	column Saídas
+		dataType: int64
+		formatString: #,0
+		lineageTag: 174ff167-c819-58c5-a8f0-ea7bd3808262
+		summarizeBy: none
+		sourceColumn: Saídas
+
+		annotation SummarizationSetBy = User
+
+	column Investimento
+		dataType: double
+		formatString: """R$ ""#,0.0"" mi"""
+		lineageTag: 8c5699c5-c07e-516b-b0fb-6d6ecf941e1f
+		summarizeBy: none
+		sourceColumn: Investimento
+
+		annotation SummarizationSetBy = User
+
+	column Economia
+		dataType: double
+		formatString: """R$ ""#,0.0"" mi"""
+		lineageTag: bf5f37cd-f0b4-5bd0-ba8c-aee5b551030d
+		summarizeBy: none
+		sourceColumn: Economia
+
+		annotation SummarizationSetBy = User
+
+	column Líquido
+		dataType: double
+		formatString: """R$ ""#,0.0"" mi"""
+		lineageTag: 3078c233-79e0-556e-8c5d-c26810526e3c
+		summarizeBy: none
+		sourceColumn: Líquido
+
+		annotation SummarizationSetBy = User
+
+	column 'Retorno por R$ 1'
+		dataType: double
+		formatString: "R$ "0.00
+		lineageTag: 026e675d-2a76-5743-bb8d-7b85a754d80d
+		summarizeBy: none
+		sourceColumn: Retorno por R$ 1
+
+		annotation SummarizationSetBy = User
+
+	column Ação
+		dataType: string
+		lineageTag: b101aaf0-d771-5c04-82df-b5614865b41a
+		summarizeBy: none
+		sourceColumn: Ação
+
+		annotation SummarizationSetBy = User
+
+	partition pyCenarios = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents(PastaDados & "pyCenarios.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(Cabecalho, {{"Alavanca", type text}, {"Cenário", type text}, {"Pessoas", Int64.Type}, {"Saídas", Int64.Type}, {"Investimento", type number}, {"Economia", type number}, {"Líquido", type number}, {"Retorno por R$ 1", type number}}, "en-US"),
+				    Curto = Table.AddColumn(Tipos, "Ação", each Text.BeforeDelimiter(Text.BeforeDelimiter([Alavanca], " ("), " com "), type text)
+				in
+				    Curto
+
+	annotation PBI_ResultType = Table
+

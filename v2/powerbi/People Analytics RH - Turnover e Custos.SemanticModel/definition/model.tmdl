@@ -1,0 +1,30 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: pt-BR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["fColaboradores", "pyCenarios", "pyDescartadas", "pyCalibracao", "pyModelos", "pyRealismo", "PastaDados"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+ref table _Medidas
+ref table fColaboradores
+ref table dMes
+ref table pyCenarios
+ref table pyDescartadas
+ref table pyCalibracao
+ref table pyModelos
+ref table pyRealismo
+ref table DateTableTemplate_b1d65be0-a536-481e-8564-6f122e9c21f0
+ref table LocalDateTable_90d7ed11-7b1c-4923-8f73-0e0932736e5e
+ref table LocalDateTable_a52fe871-dd0f-4421-a582-17093f2b1e53
+ref table LocalDateTable_4d2b4801-08da-40a7-951b-f652cb613913
+
+ref cultureInfo pt-BR
+

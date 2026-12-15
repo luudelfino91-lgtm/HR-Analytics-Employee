@@ -1,0 +1,281 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "notas",
+  "position": {
+    "x": 650,
+    "y": 486,
+    "z": 1800,
+    "height": 200,
+    "width": 590,
+    "tabOrder": 4925
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "O que é real e o que é simulado",
+                    "textStyle": {
+                      "fontFamily": "Poppins",
+                      "fontSize": "12pt",
+                      "color": "#0F0F1A",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Base: ",
+                    "textStyle": {
+                      "fontFamily": "Poppins",
+                      "fontSize": "9pt",
+                      "color": "#5B21B6",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "pública e sintética. 92% das saídas caem em três grupos bem separados; por isso o modelo acerta quase tudo.",
+                    "textStyle": {
+                      "fontFamily": "Poppins",
+                      "fontSize": "9pt",
+                      "color": "#0F0F1A"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Simulado: ",
+                    "textStyle": {
+                      "fontFamily": "Poppins",
+                      "fontSize": "9pt",
+                      "color": "#5B21B6",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "salários, custos, datas, tipo de saída e 4.112 contratações de 2024–2025.",
+                    "textStyle": {
+                      "fontFamily": "Poppins",
+                      "fontSize": "9pt",
+                      "color": "#0F0F1A"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Score: ",
+                    "textStyle": {
+                      "fontFamily": "Poppins",
+                      "fontSize": "9pt",
+                      "color": "#5B21B6",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "mede semelhança com quem saiu. Orienta conversa; não prevê o próximo ano.",
+                    "textStyle": {
+                      "fontFamily": "Poppins",
+                      "fontSize": "9pt",
+                      "color": "#0F0F1A"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Limite: ",
+                    "textStyle": {
+                      "fontFamily": "Poppins",
+                      "fontSize": "9pt",
+                      "color": "#5B21B6",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "associação não é causa. O Plano traz estimativas, não resultados medidos.",
+                    "textStyle": {
+                      "fontFamily": "Poppins",
+                      "fontSize": "9pt",
+                      "color": "#0F0F1A"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Ações do Plano: ",
+                    "textStyle": {
+                      "fontFamily": "Poppins",
+                      "fontSize": "9pt",
+                      "color": "#5B21B6",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "sobrecarga = ≥ 250 h e ≥ 6 projetos; subutilizados = < 150 h e ≤ 2 projetos; carreira = alto desempenho com 3 a 6 anos de casa.",
+                    "textStyle": {
+                      "fontFamily": "Poppins",
+                      "fontSize": "9pt",
+                      "color": "#0F0F1A"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E6E6EF'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,15 @@
+relationship e91deb85-9c62-4d61-a78f-cfddf59dc147
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fColaboradores.'Admissão (sim)'
+	toColumn: LocalDateTable_90d7ed11-7b1c-4923-8f73-0e0932736e5e.Date
+
+relationship a2b800c8-6c16-4109-9a2b-d7daf330574b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fColaboradores.'Saída (sim)'
+	toColumn: LocalDateTable_a52fe871-dd0f-4421-a582-17093f2b1e53.Date
+
+relationship b7525715-244d-4690-8b00-be1643069b51
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dMes.'Fim do mês'
+	toColumn: LocalDateTable_4d2b4801-08da-40a7-951b-f652cb613913.Date
+

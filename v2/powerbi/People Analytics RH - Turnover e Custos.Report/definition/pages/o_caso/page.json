@@ -1,0 +1,216 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "o_caso",
+  "displayName": "O caso",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'o_caso.png'"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "ResourcePackageItem": {
+                    "PackageName": "RegisteredResources",
+                    "PackageType": 1,
+                    "ItemName": "o_caso.png"
+                  }
+                }
+              },
+              "scaling": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Fit'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspace": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F8F8FB'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "fluxo",
+      "target": "titulo",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fluxo",
+      "target": "recorte",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fluxo",
+      "target": "kpi0_rot",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fluxo",
+      "target": "kpi0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fluxo",
+      "target": "kpi0_sub",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fluxo",
+      "target": "kpi1_rot",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fluxo",
+      "target": "kpi1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fluxo",
+      "target": "kpi1_sub",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fluxo",
+      "target": "kpi2_rot",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fluxo",
+      "target": "kpi2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fluxo",
+      "target": "kpi2_sub",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fluxo",
+      "target": "kpi3_rot",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fluxo",
+      "target": "kpi3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fluxo",
+      "target": "kpi3_sub",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fluxo",
+      "target": "perfil",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fluxo",
+      "target": "anos",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fluxo",
+      "target": "dep",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fluxo",
+      "target": "carga",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fluxo",
+      "target": "risco",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fluxo",
+      "target": "nav_ato1_tamanho",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fluxo",
+      "target": "nav_ato2_quem_sai",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fluxo",
+      "target": "nav_ato3_por_que",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fluxo",
+      "target": "nav_ato4_custo",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fluxo",
+      "target": "nav_ato5_quem_agir",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fluxo",
+      "target": "nav_ato6_plano",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fluxo",
+      "target": "nav_metodo",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fluxo",
+      "target": "f_0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fluxo",
+      "target": "f_1",
+      "type": "NoFilter"
+    }
+  ]
+}

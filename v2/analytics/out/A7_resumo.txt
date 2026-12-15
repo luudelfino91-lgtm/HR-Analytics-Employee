@@ -1,0 +1,26 @@
+Holdout 25% (base sem duplicatas, sem gêmeas):
+                        modelo   AUC  PR_AUC  Brier  captura_top10_%  captura_top20_%
+             Logística simples 0.829   0.422  0.113           26.506           58.032
+Logística com curvas (splines) 0.970   0.922  0.031           57.631           93.373
+                       XGBoost 0.985   0.967  0.016           60.040           93.976
+
+Calibração por decil (validação cruzada):
+ previsto_%  observado_%
+        0.0          0.0
+        0.1          0.1
+        0.3          0.4
+        0.5          0.4
+        0.7          0.8
+        1.0          0.8
+        1.6          1.8
+        3.7          4.5
+       59.7         57.4
+       98.8         99.8
+
+Ativos por faixa de score:
+score
+Baixo (<5%)         9276
+Moderado (5–20%)     564
+Alto (20–50%)        104
+Crítico (≥50%)        56
+Score médio dos ativos: 2.1% | dos desligados: 89.8%

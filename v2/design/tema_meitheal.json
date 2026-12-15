@@ -1,0 +1,40 @@
+{
+  "name": "Meitheal_Lucas_Delfino",
+  "dataColors": ["#7C3AED", "#CBD2DC", "#5B21B6", "#A78BFA", "#22D3EE", "#55556A", "#0F0F1A", "#DDD6FE"],
+  "background": "#FFFFFF",
+  "foreground": "#0F0F1A",
+  "tableAccent": "#7C3AED",
+  "good": "#7C3AED",
+  "neutral": "#CBD2DC",
+  "bad": "#5B21B6",
+  "maximum": "#4C1D95",
+  "center": "#A78BFA",
+  "minimum": "#F3F1FA",
+  "textClasses": {
+    "callout": {"fontFace": "Poppins", "fontSize": 24, "color": "#5B21B6"},
+    "title": {"fontFace": "Poppins", "fontSize": 12, "color": "#0F0F1A"},
+    "header": {"fontFace": "Poppins", "fontSize": 11, "color": "#0F0F1A"},
+    "label": {"fontFace": "Poppins", "fontSize": 9, "color": "#55556A"}
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [{"show": true, "color": {"solid": {"color": "#FFFFFF"}}, "transparency": 0}],
+        "border": [{"show": true, "color": {"solid": {"color": "#E6E6EF"}}, "radius": 10}],
+        "dropShadow": [{"show": false}],
+        "title": [{"fontFamily": "Poppins", "fontSize": 12, "fontColor": {"solid": {"color": "#0F0F1A"}}, "bold": true}],
+        "subTitle": [{"fontFamily": "Poppins", "fontSize": 9, "fontColor": {"solid": {"color": "#55556A"}}}],
+        "visualTooltip": [{"titleFontColor": {"solid": {"color": "#0F0F1A"}}, "valueFontColor": {"solid": {"color": "#5B21B6"}}, "fontFamily": "Poppins", "background": {"solid": {"color": "#FFFFFF"}}}],
+        "categoryAxis": [{"fontFamily": "Poppins", "labelColor": {"solid": {"color": "#55556A"}}, "gridlineShow": false}],
+        "valueAxis": [{"fontFamily": "Poppins", "labelColor": {"solid": {"color": "#55556A"}}, "gridlineColor": {"solid": {"color": "#EFEFF5"}}}],
+        "labels": [{"fontFamily": "Poppins", "color": {"solid": {"color": "#0F0F1A"}}}],
+        "legend": [{"fontFamily": "Poppins", "labelColor": {"solid": {"color": "#55556A"}}}]
+      }
+    },
+    "page": {"*": {"background": [{"color": {"solid": {"color": "#F8F8FB"}}, "transparency": 0}], "outspace": [{"color": {"solid": {"color": "#F8F8FB"}}}]}},
+    "textbox": {"*": {"background": [{"show": false}], "border": [{"show": false}]}},
+    "image": {"*": {"background": [{"show": false}], "border": [{"show": false}]}},
+    "actionButton": {"*": {"background": [{"show": false}], "border": [{"show": false}]}},
+    "slicer": {"*": {"items": [{"fontFamily": "Poppins", "textSize": 10}], "header": [{"fontFamily": "Poppins", "textSize": 9, "fontColor": {"solid": {"color": "#55556A"}}}]}}
+  }
+}

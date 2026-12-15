@@ -1,0 +1,27 @@
+Indicadores 2025:
+Headcount 31/12/2025                    13795.0
+Headcount médio 2025                    13834.2
+Admissões 2025                           2106.0
+Desligamentos 2025                       2214.0
+Turnover 2025 %                            16.0
+Turnover voluntário %                      13.5
+Turnover involuntário %                     2.5
+Turnover lamentável %                       7.7
+Saídas lamentáveis                       1067.0
+Saída no 1º ano % (contratados 2024)        8.7
+
+Por departamento:
+             saidas  hc_ini  hc_fim  turnover_%
+department                                     
+management       59     502     506        11.7
+RandD            98     804     852        11.8
+product_mng     122     801     801        15.2
+IT              181    1154    1150        15.7
+marketing       127     794     795        16.0
+sales           610    3737    3708        16.4
+support         344    2122    2082        16.4
+accounting      117     719     703        16.5
+technical       435    2573    2519        17.1
+hr              121     697     679        17.6
+
+Gestores: 1465 | turnover por gestor de 0% a 55% | qui-quadrado p = 0.25 (ruído se p > 0,05)

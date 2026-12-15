@@ -1,0 +1,33 @@
+Por faixa salarial:
+salary      n  saidas  taxa_%  ic_inf_%  ic_sup_%
+  high  990.0    48.0     4.8       3.7       6.4
+   low 5740.0  1174.0    20.5      19.4      21.5
+medium 5261.0   769.0    14.6      13.7      15.6
+
+Por promoção nos últimos 5 anos:
+ promotion_last_5years       n  saidas  taxa_%  ic_inf_%  ic_sup_%
+                     0 11788.0  1983.0    16.8      16.2      17.5
+                     1   203.0     8.0     3.9       2.0       7.6
+
+Regressão logística (razão de chances, IC 95%):
+                                           OR  ic_inf   ic_sup      p
+Intercept                               0.030   0.020    0.046  0.000
+C(salary, Treatment('low'))[T.high]     0.183   0.127    0.262  0.000
+C(salary, Treatment('low'))[T.medium]   0.666   0.583    0.762  0.000
+C(carga, Treatment('equil'))[T.sobre]  26.559  19.574   36.037  0.000
+C(carga, Treatment('equil'))[T.sub]    30.708  24.748   38.103  0.000
+C(anos)[T.3]                           11.498   7.857   16.828  0.000
+C(anos)[T.4]                           11.591   7.731   17.377  0.000
+C(anos)[T.5]                           88.596  59.663  131.561  0.000
+C(anos)[T.6]                           24.244  15.628   37.610  0.000
+C(anos)[T.7]                            0.000   0.000      inf  0.996
+promotion_last_5years                   0.306   0.129    0.727  0.007
+satisfaction_level                      0.212   0.160    0.280  0.000
+Work_accident                           0.246   0.192    0.316  0.000
+Pseudo R²: 0.422
+
+Perfil de alto risco (sat <= 0,45 e carga fora do equilíbrio ou 3–6 anos), por salário:
+salary      n  saidas  taxa_%  ic_inf_%  ic_sup_%
+  high  156.0    35.0    22.4      16.6      29.6
+   low 1337.0   799.0    59.8      57.1      62.4
+medium 1045.0   524.0    50.1      47.1      53.2

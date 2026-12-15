@@ -1,0 +1,211 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "ato4_custo",
+  "displayName": "Custo",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'ato4_custo.png'"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "ResourcePackageItem": {
+                    "PackageName": "RegisteredResources",
+                    "PackageType": 1,
+                    "ItemName": "ato4_custo.png"
+                  }
+                }
+              },
+              "scaling": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Fit'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspace": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F8F8FB'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "mes",
+      "target": "titulo",
+      "type": "NoFilter"
+    },
+    {
+      "source": "mes",
+      "target": "recorte",
+      "type": "NoFilter"
+    },
+    {
+      "source": "mes",
+      "target": "kpi0_rot",
+      "type": "NoFilter"
+    },
+    {
+      "source": "mes",
+      "target": "kpi0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "mes",
+      "target": "kpi0_sub",
+      "type": "NoFilter"
+    },
+    {
+      "source": "mes",
+      "target": "kpi1_rot",
+      "type": "NoFilter"
+    },
+    {
+      "source": "mes",
+      "target": "kpi1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "mes",
+      "target": "kpi1_sub",
+      "type": "NoFilter"
+    },
+    {
+      "source": "mes",
+      "target": "kpi2_rot",
+      "type": "NoFilter"
+    },
+    {
+      "source": "mes",
+      "target": "kpi2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "mes",
+      "target": "kpi2_sub",
+      "type": "NoFilter"
+    },
+    {
+      "source": "mes",
+      "target": "kpi3_rot",
+      "type": "NoFilter"
+    },
+    {
+      "source": "mes",
+      "target": "kpi3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "mes",
+      "target": "kpi3_sub",
+      "type": "NoFilter"
+    },
+    {
+      "source": "mes",
+      "target": "depperf",
+      "type": "NoFilter"
+    },
+    {
+      "source": "mes",
+      "target": "perf",
+      "type": "NoFilter"
+    },
+    {
+      "source": "mes",
+      "target": "fx",
+      "type": "NoFilter"
+    },
+    {
+      "source": "mes",
+      "target": "cen",
+      "type": "NoFilter"
+    },
+    {
+      "source": "mes",
+      "target": "nav_o_caso",
+      "type": "NoFilter"
+    },
+    {
+      "source": "mes",
+      "target": "nav_ato1_tamanho",
+      "type": "NoFilter"
+    },
+    {
+      "source": "mes",
+      "target": "nav_ato2_quem_sai",
+      "type": "NoFilter"
+    },
+    {
+      "source": "mes",
+      "target": "nav_ato3_por_que",
+      "type": "NoFilter"
+    },
+    {
+      "source": "mes",
+      "target": "nav_ato5_quem_agir",
+      "type": "NoFilter"
+    },
+    {
+      "source": "mes",
+      "target": "nav_ato6_plano",
+      "type": "NoFilter"
+    },
+    {
+      "source": "mes",
+      "target": "nav_metodo",
+      "type": "NoFilter"
+    },
+    {
+      "source": "mes",
+      "target": "f_0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "mes",
+      "target": "f_1",
+      "type": "NoFilter"
+    }
+  ]
+}
