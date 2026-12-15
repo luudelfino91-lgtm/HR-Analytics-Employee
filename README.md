@@ -46,7 +46,7 @@ Associação não é causa. Custos e retornos são estimativas feitas com premis
 |---|---|
 | `v2/analytics/` | Análises em Python, uma por script |
 | `v2/dados/powerbi/` | Tabelas que alimentam o painel |
-| `v2/docs/` | Achados, decisões e auditorias |
+| `v2/docs/` | Achados, decisões e regras da simulação |
 | `v2/powerbi/` | Projeto do Power BI e geradores |
 | Demais pastas | Versão anterior do projeto, a VELA ([documentação](docs/00_readme_vela.md)) |
 
