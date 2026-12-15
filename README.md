@@ -4,9 +4,32 @@
 
 ### [▶ Abrir o painel interativo](https://app.powerbi.com/view?r=eyJrIjoiMzIxZjFjYjktMGRmMy00ZGI1LWIzYTQtNjhmMjM5NTkzMTAwIiwidCI6Ijc4NzA1NDBkLTMzZTEtNDlhZC04OTFjLTY1ZjY5YzA4ZjNjYiJ9)
 
+Case completo no portfólio: [People Analytics RH · Turnover e Custos](https://luudelfino91-lgtm.github.io/portfolio/#/case/people-analytics-rh)
+
 [![Visão geral do painel](v2/powerbi/telas/v3/1_o_caso.jpg)](https://app.powerbi.com/view?r=eyJrIjoiMzIxZjFjYjktMGRmMy00ZGI1LWIzYTQtNjhmMjM5NTkzMTAwIiwidCI6Ijc4NzA1NDBkLTMzZTEtNDlhZC04OTFjLTY1ZjY5YzA4ZjNjYiJ9)
 
 > **Dados:** base pública e sintética (`HR_comma_sep`). Salários, custos, datas, tipo de saída e 4.112 contratações de 2024–2025 são simulados. Nenhum número descreve uma empresa real.
+
+## O problema
+
+No cenário do projeto, o RH sabe que perde gente, mas não sabe quem, nem por quê. Sem essa resposta, o risco é pagar um programa de retenção para todos, quando o problema está em grupos específicos.
+
+A análise encontrou quatro problemas:
+
+1. **A empresa perde quem mais entrega.** 54% das saídas da base eram de pessoas de alto desempenho.
+2. **A carga de trabalho pesa nos dois extremos.** Saem 83% dos sobrecarregados e 75% dos subutilizados, contra 9% de quem tem carga equilibrada.
+3. **Há uma janela crítica.** 98% das saídas ocorrem entre o 3º e o 6º ano de casa, com pico no 5º.
+4. **Repor custa caro.** São R$ 121,9 mi estimados para repor quem saiu.
+
+## O que fazer primeiro
+
+| Ação | Retorno por R$ 1 (conservador) | Base | Otimista |
+|---|---|---|---|
+| Aliviar a sobrecarga | R$ 0,74 | **R$ 2,17** | R$ 4,65 |
+| Reengajar subutilizados | R$ 0,52 | **R$ 1,51** | R$ 3,24 |
+| Carreira para alto desempenho | R$ 0,15 | R$ 0,43 | R$ 0,91 |
+
+A ordem sugerida é aliviar a sobrecarga, depois reengajar os subutilizados. O programa de carreira não se paga em nenhum cenário. No conservador, nenhuma das três ações se paga, então vale testar em um grupo pequeno antes de ampliar.
 
 ## O que o painel responde
 
